@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulario - Tecnologías Web</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#eef2f3;
+    padding:40px;
+}
+
+.contenedor{
+    background:white;
+    padding:25px;
+    max-width:800px;
+    margin:auto;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+}
+
+label{
+    font-weight:bold;
+}
+
+input, select, textarea{
+    width:100%;
+    padding:8px;
+    margin:8px 0 15px 0;
+}
+
+button{
+    padding:10px;
+    background:#0077cc;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#005fa3;
+}
+
+#resultado{
+    margin-top:20px;
+    background:#f4f4f4;
+    padding:15px;
+    border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h2>Formulario: Tecnologías Web</h2>
+
+<form id="formWeb">
+
+<!-- 1 -->
+<label>1. Nombre del estudiante:</label>
+<input type="text" id="nombre">
+
+<!-- 2 -->
+<label>2. Grupo:</label>
+<input type="text" id="grupo">
+
+<!-- 3 -->
+<label>3. ¿Qué es una tecnología web?</label>
+<textarea id="pregunta3" rows="3"></textarea>
+
+<!-- 4 -->
+<label>4. Selecciona el tipo de tecnología:</label>
+<select id="tipo">
+<option value="">-- Selecciona --</option>
+<option value="cliente">Del lado del cliente</option>
+<option value="servidor">Del lado del servidor</option>
+</select>
+
+<!-- 5 -->
+<label>5. ¿Cuál se ejecuta en el navegador?</label>
+<input type="radio" name="p5" value="cliente"> Lado del cliente<br>
+<input type="radio" name="p5" value="servidor"> Lado del servidor<br><br>
+
+<!-- 6 -->
+<label>6. ¿Cuál se ejecuta en un servidor?</label>
+<input type="radio" name="p6" value="cliente"> Lado del cliente<br>
+<input type="radio" name="p6" value="servidor"> Lado del servidor<br><br>
+
+<!-- 7 -->
+<label>7. Herramienta web que conoces:</label>
+<input type="text" id="herramienta">
+
+<!-- 8 -->
+<label>8. Selecciona herramientas que pertenecen al cliente:</label>
+<input type="checkbox" name="clienteTools" value="HTML"> HTML
+<input type="checkbox" name="clienteTools" value="CSS"> CSS
+<input type="checkbox" name="clienteTools" value="JavaScript"> JavaScript
+<input type="checkbox" name="clienteTools" value="PHP"> PHP<br><br>
+
+<!-- 9 -->
+<label>9. ¿Qué lenguaje se usa comúnmente en el servidor?</label>
+<input type="text" id="lenguajeServidor">
+
+<!-- 10 -->
+<label>10. Explica la diferencia entre cliente y servidor:</label>
+<textarea id="diferencia" rows="3"></textarea>
+
+<button type="submit">Enviar Formulario</button>
+
+</form>
+
+<div id="resultado"></div>
+
+</div>
+
+<script>
+
+document.getElementById("formWeb").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let nombre = document.getElementById("nombre").value.trim();
+let grupo = document.getElementById("grupo").value.trim();
+let pregunta3 = document.getElementById("pregunta3").value.trim();
+let tipo = document.getElementById("tipo").value;
+let p5 = document.querySelector('input[name="p5"]:checked');
+let p6 = document.querySelector('input[name="p6"]:checked');
+let herramienta = document.getElementById("herramienta").value.trim();
+let lenguajeServidor = document.getElementById("lenguajeServidor").value.trim();
+let diferencia = document.getElementById("diferencia").value.trim();
+
+let clienteTools = document.querySelectorAll('input[name="clienteTools"]:checked');
+
+if(nombre==="" || grupo==="" || pregunta3==="" || tipo==="" ||
+!p5 || !p6 || herramienta==="" || lenguajeServidor==="" || diferencia===""){
+    alert("Todos los campos son obligatorios.");
+    return;
+}
+
+if(clienteTools.length===0){
+    alert("Selecciona al menos una herramienta del lado del cliente.");
+    return;
+}
+
+let herramientasSeleccionadas = "";
+clienteTools.forEach(function(tool){
+    herramientasSeleccionadas += tool.value + " ";
+});
+
+document.getElementById("resultado").innerHTML =
+"<h3>Formulario Enviado Correctamente</h3>" +
+"<p><strong>Nombre:</strong> " + nombre + "</p>" +
+"<p><strong>Grupo:</strong> " + grupo + "</p>" +
+"<p><strong>Tipo seleccionado:</strong> " + tipo + "</p>" +
+"<p><strong>Ejecuta en navegador:</strong> " + p5.value + "</p>" +
+"<p><strong>Ejecuta en servidor:</strong> " + p6.value + "</p>" +
+"<p><strong>Herramienta mencionada:</strong> " + herramienta + "</p>" +
+"<p><strong>Herramientas cliente seleccionadas:</strong> " + herramientasSeleccionadas + "</p>" +
+"<p><strong>Lenguaje servidor:</strong> " + lenguajeServidor + "</p>";
+
+});
+
+</script>
+
+</body>
+</html>
